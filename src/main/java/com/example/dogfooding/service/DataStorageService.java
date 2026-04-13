@@ -26,6 +26,7 @@ public class DataStorageService {
     public void saveUser(User user) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(USERS_FILE, true))) {
             writer.write(user.getId() + "," + user.getName() + "," + user.getEmail());
+            writer.newLine();
         } catch (IOException e) {
             System.err.println("Error saving user: " + e.getMessage());
         }

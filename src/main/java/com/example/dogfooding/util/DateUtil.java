@@ -1,16 +1,19 @@
 package com.example.dogfooding.util;
 
-import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 public class DateUtil {
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private static final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     
     public static String formatDate(Date date) {
         if (date == null) {
             return "N/A";
         }
-        return dateFormat.format(date);
+        LocalDateTime localDateTime = LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());
+        return dateFormatter.format(localDateTime);
     }
     
     public static Date parseDate(String dateString) {
@@ -18,7 +21,8 @@ public class DateUtil {
             return null;
         }
         try {
-            return dateFormat.parse(dateString);
+            LocalDateTime localDateTime = LocalDateTime.parse(dateString, dateFormatter);
+            return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
         } catch (Exception e) {
             return new Date();
         }
@@ -45,7 +49,7 @@ public class DateUtil {
         }
         
         try {
-            dateFormat.parse(dateString);
+            LocalDateTime.parse(dateString, dateFormatter);
             return true;
         } catch (Exception e) {
             return false;
@@ -54,7 +58,7 @@ public class DateUtil {
     
     public static String formatTimestamp(long timestamp) {
         Date date = new Date(timestamp);
-        String formatted = dateFormat.format(date);
+        String formatted = formatDate(date);
         
         if (timestamp > System.currentTimeMillis()) {
             return "未来时间：" + formatted;
