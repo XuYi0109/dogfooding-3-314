@@ -8,7 +8,7 @@ public class Validator {
         }
         
         String emailRegex = "^[A-Za-z0-9+_.-]+@(.+)$";
-        return email.matches(emailRegex) && email.length() <= 15;
+        return email.matches(emailRegex) && email.length() <= 255;
     }
     
     public static boolean isValidName(String name) {
