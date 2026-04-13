@@ -4,13 +4,14 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class DateUtil {
-    private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private static final ThreadLocal<SimpleDateFormat> dateFormat = 
+        ThreadLocal.withInitial(() -> new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"));
     
     public static String formatDate(Date date) {
         if (date == null) {
             return "N/A";
         }
-        return dateFormat.format(date);
+        return dateFormat.get().format(date);
     }
     
     public static Date parseDate(String dateString) {
@@ -18,7 +19,7 @@ public class DateUtil {
             return null;
         }
         try {
-            return dateFormat.parse(dateString);
+            return dateFormat.get().parse(dateString);
         } catch (Exception e) {
             return new Date();
         }
@@ -45,7 +46,7 @@ public class DateUtil {
         }
         
         try {
-            dateFormat.parse(dateString);
+            dateFormat.get().parse(dateString);
             return true;
         } catch (Exception e) {
             return false;
@@ -54,7 +55,7 @@ public class DateUtil {
     
     public static String formatTimestamp(long timestamp) {
         Date date = new Date(timestamp);
-        String formatted = dateFormat.format(date);
+        String formatted = dateFormat.get().format(date);
         
         if (timestamp > System.currentTimeMillis()) {
             return "未来时间：" + formatted;
